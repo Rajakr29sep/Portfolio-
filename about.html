@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>About | Raja Kumar</title>
+
+    <!-- CSS -->
+       <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="about.css" />
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+
+  </head>
+
+  <body>
+    <!-- ================= BACKGROUND ================= -->
+
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+   <div id="cursor"></div>
+
+<style>
+#cursor {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 111111;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 140, 255, 0.55),
+    rgba(0, 0, 0, 0.652)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 0 20px rgba(0, 140, 255, 0.5),
+    0 0 40px rgba(255, 120, 0, 0.3);
+}
+</style>
+
+
+<script>
+const cursor = document.querySelector("#cursor");
+
+window.addEventListener("mousemove", (event) => {
+  gsap.to(cursor, {
+    x: event.clientX,
+    y: event.clientY,
+    duration: 0.5,
+    ease: "power2.out",
+  });
+});
+
+
+window.addEventListener("mousedown", () => {
+  gsap.to("#cursor", {
+    scale: 1.8,
+    duration: 0.15,
+  });
+});
+
+
+window.addEventListener("mouseup", () => {
+  gsap.to("#cursor", {
+    scale: 1,
+    duration: 0.2,
+    ease: "power2.out",
+  });
+});
+</script>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <!-- ===== NAVBAR ===== -->
+    <header   style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: rgba(10, 12, 20, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+     font-family: Playfair Display  serif;" class="navbar" id="navbar">
+      <div class="navbar__inner">
+      <a class="navbar__logo">
+    <span class="navbar__logo-mark">RK</span>
+
+    <span class="navbar__logo-text">
+        <span style="font-family: 'Playfair Display', serif;" class="logo-name">Raja Kumar.</span>
+        <span style="font-family: 'Playfair Display', serif;"class="logo-username">Rajakr29sep</span>
+    </span>
+</a>
+
+        <nav class="navbar__nav" aria-label="Primary">
+          <ul class="navbar__links" id="navLinks">
+            <span class="navbar__pill" id="navPill" aria-hidden="true"></span>
+            <li>
+              <a href="/index.html" class="navbar__link is-active" data-index="00"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a href="/project.html" class="navbar__link" data-index="01"
+                >Projects</a
+              >
+            </li>
+            <li>
+              <a href="/experience.html" class="navbar__link" data-index="02"
+                >Experience</a
+              >
+            </li>
+            <li>
+              <a href="/education.html" class="navbar__link" data-index="03"
+                >Education</a
+              >
+            </li>
+            <li>
+              <a href="/about.html" class="navbar__link" data-index="04">About</a>
+            </li>
+            <li>
+              <a href="/contact.html" class="navbar__link" data-index="05"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <a href="/contact.html" class="navbar__cta">
+          <span>Say hello</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path
+              d="M1 13L13 1M13 1H4M13 1V10"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+
+        <button
+          class="navbar__burger"
+          id="navBurger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span class="navbar__burger-line"></span>
+          <span class="navbar__burger-line"></span>
+        </button>
+      </div>
+    </header>
+
+<br><br>
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+      <div class="hero-left">
+        <p class="tag">
+          <i class="ri-code-box-line"></i>
+          Full Stack Developer
+        </p>
+
+        <h1 class="hero-title">
+          Turning Ideas Into
+
+          <span>Scalable Web Applications</span>
+
+          & AI Powered Solutions.
+        </h1>
+
+        <p class="hero-desc">
+          Hi, I'm <b>Raja Kumar</b>, a Computer Science undergraduate passionate
+          about building modern web applications, solving challenging
+          algorithmic problems and creating AI-powered solutions that make an
+          impact.
+        </p>
+
+        <div class="hero-btns">
+          <a href="project.html" class="btn1"> View Projects </a>
+
+          <a href="contact.html" class="btn2"> Contact Me </a>
+        </div>
+      </div>
+
+      <!-- Right Side -->
+<div class="hero-right">
+
+<div class="profile-card glass">
+    <div class="profile-circle">
+        <img src="assets/profile.png" alt="Raja Kumar" class="profile-img">
+    </div>
+
+    <h2>Raja Kumar</h2>
+    <p>Full Stack Developer</p>
+</div>
+    <div class="floating glass react-card">
+        <i class="ri-reactjs-line"></i>
+        <span>MERN</span>
+    </div>
+
+    <div class="floating glass cpp-card">
+        <i class="ri-code-box-line"></i>
+        <span>C++</span>
+    </div>
+
+    <div class="floating glass oops-card">
+        <i class="ri-braces-line"></i>
+        <span>OOP</span>
+    </div>
+
+    <div class="floating glass dsa-card">
+        <i class="ri-code-s-slash-line"></i>
+        <span>DSA</span>
+    </div>
+
+</div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about">
+      <h2 class="section-title">About Me</h2>
+
+      <div class="about-card glass">
+        <div class="about-left">
+          <div class="about-icon">
+            <i class="ri-terminal-window-line"></i>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <h3>Passionate Software Developer</h3>
+
+          <p>
+            I'm currently pursuing my Bachelor of Technology in Computer Science
+            Engineering with a CGPA of
+            <strong>9.45</strong> and continuously working towards becoming a
+            Software Development Engineer.
+          </p>
+
+          <p>
+            My interests lie in Full Stack Development, Competitive Programming,
+            and building scalable
+            real-world applications.
+          </p>
+
+          <p>
+            I enjoy transforming ideas into responsive, high-performance web
+            applications while constantly improving my problem-solving skills
+            through coding contests and Data Structures & Algorithms.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+      <h2 class="section-title">Developer Snapshot</h2>
+
+      <div class="stats-grid">
+        <div class="glass stat-card">
+          <h2 class="counter" data-target="500">650+</h2>
+
+          <p>DSA Problems</p>
+        </div>
+
+        <div class="glass stat-card">
+          <h2 class="counter" data-target="600+">550+</h2>
+
+          <p>LeetCode Problems</p>
+        </div>
+
+        <div class="glass stat-card">
+          <h2 class="counter" data-target="9.45">9.45</h2>
+
+          <p>CGPA</p>
+        </div>
+
+        <div class="glass stat-card">
+          <h2 class="counter" data-target="48">48</h2>
+
+          <p>AI HEALTHX Top Team</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+
+    <section class="journey">
+      <h2 class="section-title">My Journey</h2>
+
+      <div class="timeline">
+        <div class="timeline-item left glass">
+          <div class="year">2021</div>
+          <h3>Secondary School</h3>
+          <p>
+            Completed Class 10 with strong academic performance while developing
+            an interest in computers and logical thinking.
+          </p>
+        </div>
+
+        <div class="timeline-item right glass">
+          <div class="year">2023</div>
+          <h3>Senior Secondary</h3>
+          <p>
+            Scored <strong>93.2%</strong> in CBSE Science stream and decided to
+            pursue Computer Science Engineering.
+          </p>
+        </div>
+
+        <div class="timeline-item left glass">
+          <div class="year">2024</div>
+          <h3>B.Tech Journey</h3>
+          <p>
+            Started B.Tech in Computer Science Engineering at Guru Gobind Singh
+            Indraprastha University with the goal of becoming a Software
+            Development Engineer.
+          </p>
+        </div>
+
+        <div class="timeline-item right glass">
+          <div class="year">Present</div>
+          <h3>Building & Learning</h3>
+          <p>
+            Working on MERN Stack, Artificial Intelligence, Competitive
+            Programming and real-world projects while preparing for
+            product-based companies.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+
+    <!-- <section class="skills">
+      <h2 class="section-title">Tech Stack</h2>
+
+      <div class="skills-grid">
+        <div class="glass skill-card">C++</div>
+        <div class="glass skill-card">HTML5</div>
+        <div class="glass skill-card">CSS3</div>
+        <div class="glass skill-card">JavaScript</div>
+        <div class="glass skill-card">React.js</div>
+        <div class="glass skill-card">Node.js</div>
+        <div class="glass skill-card">Express.js</div>
+        <div class="glass skill-card">MongoDB</div>
+        <div class="glass skill-card">Git</div>
+        <div class="glass skill-card">GitHub</div>
+        <div class="glass skill-card">REST APIs</div>
+        <div class="glass skill-card">Machine Learning</div>
+        <div class="glass skill-card">TensorFlow</div>
+        <div class="glass skill-card">Python</div>
+        <div class="glass skill-card">DSA</div>
+        <div class="glass skill-card">OOP</div>
+      </div>
+    </section> -->
+
+    <!-- ================= ACHIEVEMENTS ================= -->
+
+    <section class="achievement">
+      <h2 class="section-title">Achievements</h2>
+
+      <div class="achievement-grid">
+        <div class="glass achievement-card">
+          <i class="ri-code-box-line"></i>
+          <h3>650+</h3>
+          <p>DSA Problems Solved</p>
+        </div>
+
+        <div class="glass achievement-card">
+          <i class="ri-trophy-line"></i>
+          <h3>550+</h3>
+          <p>LeetCode Problems</p>
+        </div>
+
+        <div class="glass achievement-card">
+          <i class="ri-star-smile-line"></i>
+          <h3>2★</h3>
+          <p>CodeChef Rating</p>
+        </div>
+
+        <div class="glass achievement-card">
+          <i class="ri-medal-line"></i>
+          <h3>9.45</h3>
+          <p>Current CGPA</p>
+        </div>
+
+        <div class="glass achievement-card">
+          <i class="ri-rocket-line"></i>
+          <h3>Top 48</h3>
+          <p>AI HEALTHX Hackathon</p>
+        </div>
+
+        <div class="glass achievement-card">
+          <i class="ri-award-line"></i>
+          <h3>Rank 1</h3>
+          <p>College Overall Rank</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+
+    <section class="education" style="display:flex; flex-direction:column">
+      <h2 class="section-title">Education</h2>
+
+      <div class="glass education-card">
+        <h3>Bachelor of Technology</h3>
+
+        <h4>Computer Science & Engineering</h4>
+
+        <p>Guru Gobind Singh Indraprastha University</p>
+
+        <span>CGPA : 9.45 / 10</span>
+      </div>
+    </section>
+
+    <!-- ================= CURRENT FOCUS ================= -->
+<section class="focus">
+
+    <h2 class="section-title">
+        Current Focus
+    </h2>
+
+    <div class="focus-grid">
+
+        <div class="glass focus-card">
+
+            <i class="ri-code-box-line"></i>
+
+            <h3>Advanced DSA</h3>
+
+            <p>
+                Solving challenging algorithmic problems,
+                mastering graphs, DP and advanced data structures
+                for technical interviews.
+            </p>
+
+        </div>
+
+        <div class="glass focus-card">
+
+            <i class="ri-reactjs-line"></i>
+
+            <h3>MERN Development</h3>
+
+            <p>
+                Building scalable, responsive and production-ready
+                full-stack applications using the MERN stack.
+            </p>
+
+        </div>
+
+        <div class="glass focus-card">
+
+            <i class="ri-robot-2-line"></i>
+
+            <h3>Artificial Intelligence</h3>
+
+            <p>
+                Exploring Machine Learning and AI to create
+                practical solutions for real-world challenges.
+            </p>
+
+        </div>
+
+        <div class="glass focus-card">
+
+            <i class="ri-git-branch-line"></i>
+
+            <h3>Open Source</h3>
+
+            <p>
+                Learning collaborative development practices and
+                contributing to impactful open-source projects.
+            </p>
+
+        </div>
+
+        <div class="glass focus-card">
+
+            <i class="ri-briefcase-4-line"></i>
+
+            <h3>SDE Preparation</h3>
+
+            <p>
+                Strengthening core CS fundamentals, system design,
+                and interview skills for software engineering roles.
+            </p>
+
+        </div>
+
+        <div class="glass focus-card">
+
+            <i class="ri-lightbulb-flash-line"></i>
+
+            <h3>Continuous Learning</h3>
+
+            <p>
+                Expanding knowledge through projects, new technologies,
+                and consistent practice every day.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- ================= QUOTE ================= -->
+
+    <section class="quote">
+      <div class="glass quote-card">
+        <i class="ri-double-quotes-l"></i>
+
+        <h2>Consistency beats talent when talent doesn't stay consistent.</h2>
+
+        <span> — Raja Kumar </span>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+      <div class="footer-content">
+        <h2>Raja Kumar</h2>
+        <p>
+          Full Stack Developer • MERN Stack • Problem Solver • Data Structure
+          And Algorithm
+        </p>
+
+        <div style="margin-bottom: 20px;"class="social-icons">
+          <a target="_blank"  href="https://github.com/Rajakr29sep" class="github"><i class="ri-github-fill"></i></a>
+          <a target="_blank"  href="https://www.linkedin.com/in/raja-kumar-b2775731b/" class="linkedin"><i class="ri-linkedin-box-fill"></i></a>
+          <a target="_blank"  href="https://www.instagram.com/rajakr29sep/?hl=en" class="instagram"><i class="ri-instagram-fill"></i></a>
+        </div>
+         
+         </div>
+        <strong
+           style="margin-top: 20px;">"One more problem today, one step closer to your dream
+          company."</strong
+        >
+         
+
+        <div class="footer-line"></div>
+        <p style="font-family: 'Playfair Display', serif;" class="copyright">
+    © <span id="year"></span> Raja Kumar. Crafted with ❤️.
+</p>
+      </div>
+    </footer>
+    <!-- GSAP -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+
+<!-- <script src="navbar.js"></script> -->
+    <script src="about.js"></script>
+    <script src="script.js"></script>
+    <script src="navbar.js"> </script>
+  </body>
+</html>

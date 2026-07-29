@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Contact | Raja Kumar</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <link rel="stylesheet" href="navbar.css" />
+    <link rel="stylesheet" href="contact.css" />
+  </head>
+
+  <body>
+    <div id="cursor"></div>
+
+    <style>
+      #cursor {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 111111;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 140, 255, 0.55),
+          rgba(0, 0, 0, 0.652)
+        );
+
+        border: 1px solid rgba(255, 255, 255, 0.8);
+
+        box-shadow:
+          0 0 20px rgba(0, 140, 255, 0.5),
+          0 0 40px rgba(255, 120, 0, 0.3);
+      }
+    </style>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <!-- ===== NAVBAR ===== -->
+
+    <header
+      style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9999;
+        background: rgba(10, 12, 20, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-family: Playfair Display serif;
+      "
+      class="navbar"
+      id="navbar"
+    >
+      <div style="font-family: Playfair Display" class="navbar__inner">
+        <a class="navbar__logo">
+          <span
+            style="font-family: &quot;Playfair Display&quot;, serif"
+            class="navbar__logo-mark"
+            >RK</span
+          >
+
+          <span class="navbar__logo-text">
+            <span
+              style="font-family: &quot;Playfair Display&quot;, serif"
+              class="logo-name"
+              >Raja Kumar.</span
+            >
+            <span
+              style="font-family: &quot;Playfair Display&quot;, serif"
+              class="logo-username"
+              >Rajakr29sep</span
+            >
+          </span>
+        </a>
+
+        <nav
+          id="subnav"
+          class="navbar__nav"
+          style="transition: 0.4s ease"
+          aria-label="Primary"
+        >
+          <ul class="navbar__links" id="navLinks">
+            <span class="navbar__pill" id="navPill" aria-hidden="true"></span>
+            <li>
+              <a
+                style="font-family: Playfair Display"
+                href="/index.html"
+                class="navbar__link is-active"
+                data-index="00"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                style="font-family: Playfair Display"
+                href="/project.html"
+                class="navbar__link"
+                data-index="01"
+                >Projects</a
+              >
+            </li>
+            <li>
+              <a
+                style="font-family: Playfair Display"
+                href="/experience.html"
+                class="navbar__link"
+                data-index="02"
+                >Experience</a
+              >
+            </li>
+            <li>
+              <a
+                style="font-family: Playfair Display"
+                href="/education.html"
+                class="navbar__link"
+                data-index="03"
+                >Education</a
+              >
+            </li>
+            <li>
+              <a
+                style="font-family: Playfair Display"
+                href="/about.html"
+                class="navbar__link"
+                data-index="04"
+                >About</a
+              >
+            </li>
+            <li>
+              <a
+                style="font-family: Playfair Display"
+                href="/contact.html"
+                class="navbar__link"
+                data-index="05"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <a
+          style="font-family: Playfair Display"
+          href="/contact.html"
+          class="navbar__cta"
+        >
+          <span style="font-family: Playfair Display">Say hello</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path
+              d="M1 13L13 1M13 1H4M13 1V10"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+
+        <button id="navBurger" class="navbar__burger" style="z-index: 1000000">
+          <span class="navbar__burger-line"></span>
+          <span class="navbar__burger-line"></span>
+        </button>
+      </div>
+    </header>
+    <br /><br />
+    <!-- Hero -->
+
+    <section class="hero">
+      <div class="hero-left">
+        <span class="tag">
+          <i class="ri-mail-send-line"></i>
+
+          Let's Build Something Amazing
+        </span>
+
+        <h1>Get In <span>Touch</span></h1>
+
+        <p>
+          Whether you have an internship opportunity, freelance work,
+          collaboration idea, or simply want to connect, I'm always excited to
+          discuss technology, software development and innovative ideas.
+        </p>
+      </div>
+
+      <div class="hero-right">
+        <div class="glass profile-card">
+          <div class="profile-circle">
+            <i class="ri-mail-fill"></i>
+          </div>
+
+          <h2>Available For</h2>
+
+          <p>
+            Full Stack Development
+
+            <br />
+
+            Internship Opportunities
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Cards -->
+
+    <section class="contact-info">
+      <h2 class="section-title">Contact Information</h2>
+
+      <div class="info-grid">
+        <div class="glass info-card">
+          <i class="ri-mail-line"></i>
+
+          <h3>Email</h3>
+
+          <p>rajakr29sep@gmail.com</p>
+        </div>
+
+        <div class="glass info-card">
+          <i class="ri-phone-line"></i>
+
+          <h3>8882155616</h3>
+
+          <p>Available Upon Request</p>
+        </div>
+
+        <div class="glass info-card">
+          <i class="ri-map-pin-line"></i>
+
+          <h3>Location</h3>
+
+          <p>Gurugram, India</p>
+        </div>
+
+        <div class="glass info-card">
+          <i class="ri-time-line"></i>
+
+          <h3>Response Time</h3>
+
+          <p>Usually Within 24 Hours</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Form -->
+
+    <section class="contact-section">
+      <div class="glass form-container">
+        <div class="form-heading">
+          <h2>Send Me a Message</h2>
+
+          <p>Fill out the form below and I'll get back to you soon.</p>
+        </div>
+
+        <form id="contactForm">
+          <div class="input-row">
+            <div class="input-box">
+              <label> Full Name </label>
+
+              <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+
+            <div class="input-box">
+              <label> Email Address </label>
+
+              <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="input-box">
+            <label> Subject </label>
+
+            <input type="text" id="subject" placeholder="Subject" required />
+          </div>
+
+          <div class="input-box">
+            <label> Message </label>
+
+            <textarea
+              id="message"
+              rows="8"
+              placeholder="Write your message..."
+              required
+            ></textarea>
+          </div>
+
+          <button id="sendBtn" type="submit">
+            <i class="ri-send-plane-fill"></i>
+
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Social -->
+
+    <section class="social-section">
+      <h2 class="section-title">Connect With Me</h2>
+
+      <div class="social-grid">
+        <a target="_blank"  href="https://github.com/Rajakr29sep" class="glass social-card">
+          <i class="ri-github-fill"></i>
+
+          <h3>GitHub</h3>
+
+          <p>Explore My Projects</p>
+        </a>
+
+        <a
+        target="_blank"
+          href="https://www.linkedin.com/in/raja-kumar-b2775731b/"
+          class="glass social-card"
+        >
+          <i class="ri-linkedin-box-fill"></i>
+
+          <h3>LinkedIn</h3>
+
+          <p>Let's Connect</p>
+        </a>
+
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=rajakr29sep@gmail.com&su=Portfolio%20Contact&body=Hello%20Raja"
+          target="_blank"
+          class="glass social-card"
+        >
+          <i class="ri-mail-send-fill"></i>
+          <h3>Email</h3>
+          <p>Drop Me a Mail</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+      <div class="footer-content">
+        <h2 style="font-family: &quot;Playfair Display&quot;, serif">
+          Raja Kumar
+        </h2>
+        <p>
+          Full Stack Developer • MERN Stack • Problem Solver • Data Structure
+          And Algorithm
+        </p>
+        <br />
+        <div class="social-icons">
+          <a target="_blank"  href="https://github.com/Rajakr29sep" class="github">
+            <i class="ri-github-fill" style="font-size: 40px"></i>
+          </a>
+
+          <a target="_blank"  href="https://www.linkedin.com/in/raja-kumar-b2775731b/" class="linkedin">
+            <i class="ri-linkedin-box-fill" style="font-size: 40px"></i>
+          </a>
+
+          <a target="_blank"  href="https://www.instagram.com/rajakr29sep/?hl=en" class="instagram">
+            <i class="ri-instagram-fill" style="font-size: 40px"></i>
+          </a>
+        </div>
+        <br />
+        <strong style="font-family: &quot;Playfair Display&quot;, serif"
+          >"One more problem today, one step closer to your dream
+          company."</strong
+        >
+
+        <div class="footer-line"></div>
+        <p
+          style="font-family: &quot;Playfair Display&quot;, serif"
+          class="copyright"
+        >
+          ©
+          <span
+            style="font-family: &quot;Playfair Display&quot;, serif"
+            id="year"
+          ></span>
+          Raja Kumar. Crafted with ❤️.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const burger = document.getElementById("navBurger");
+      const nav = document.querySelector(".navbar__nav");
+
+      burger.onclick = function () {
+        if (!nav.classList.contains("show")) {
+          nav.classList.add("show");
+          burger.classList.add("active");
+          document.body.style.overflow = "hidden";
+
+          nav.style.cssText = `
+            position:fixed;
+            inset:0;
+            width:100vw;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+                background:#150F23;
+    color:#F3EFE6;
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+            backdrop-filter:blur(18px);
+            -webkit-backdrop-filter:blur(18px);
+            z-index:999999;
+            opacity:0.95;
+            visibility:visible;
+            transform:none;
+              position: fixed;
+    top: 101%;
+    left: 50%;
+    transform: translateX(-50%);
+        `;
+
+          document.getElementById("navLinks").style.cssText = `
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            width:100%;
+            gap:0;
+            height:100%;
+            background:none;
+            border:none;
+            padding:0;
+        `;
+
+          document.querySelector(".navbar__pill").style.display = "none";
+
+          document.querySelectorAll(".navbar__link").forEach((link) => {
+            link.style.cssText = `
+                display:flex;
+                flex-direction:column;
+                font-size:1rem;
+                color:white;
+                text-align:center;
+                padding:12px 0;
+                transition:.3s;
+            `;
+          });
+
+          gsap.from(".navbar__link", {
+            stagger: 0.12,
+            duration: 0.6,
+            ease: "power3.out",
+          });
+        } else {
+          nav.classList.remove("show");
+          burger.classList.remove("active");
+          document.body.style.overflow = "";
+
+          nav.removeAttribute("style");
+          document.getElementById("navLinks").removeAttribute("style");
+
+          document.querySelectorAll(".navbar__link").forEach((link) => {
+            link.removeAttribute("style");
+          });
+        }
+      };
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 992) {
+          burger.classList.remove("active");
+          nav.classList.remove("show");
+
+          nav.style.cssText = "";
+          document.getElementById("navLinks").style.cssText = "";
+
+          document.querySelectorAll(".navbar__link").forEach((link) => {
+            link.style.cssText = "";
+          });
+
+          document.body.style.overflow = "";
+        }
+      });
+    </script>
+
+    <script>
+      const cursor = document.querySelector("#cursor");
+
+      window.addEventListener("mousemove", (event) => {
+        gsap.to(cursor, {
+          x: event.clientX,
+          y: event.clientY,
+          duration: 0.5,
+          ease: "power2.out",
+        });
+      });
+
+      window.addEventListener("mousedown", () => {
+        gsap.to("#cursor", {
+          scale: 1.8,
+          duration: 0.15,
+        });
+      });
+
+      window.addEventListener("mouseup", () => {
+        gsap.to("#cursor", {
+          scale: 1,
+          duration: 0.2,
+          ease: "power2.out",
+        });
+      });
+    </script>
+    <!-- <script src="navbar.js"></script> -->
+    <script src="contact.js"></script>
+  </body>
+</html>

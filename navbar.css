@@ -1,0 +1,999 @@
+/*==================================================
+    GOOGLE FONTS
+==================================================*/
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+
+/*==================================================
+    RESET
+==================================================*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#150F23;
+    color:#F3EFE6;
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+ul{
+    list-style:none;
+}
+
+button{
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+/*==================================================
+    ROOT
+==================================================*/
+
+:root{
+
+    --bg:#150F23;
+    --bg2:#1E1636;
+
+    --text:#F3EFE6;
+    --muted:#998DB5;
+
+    --accent:rgb(151, 50, 251);
+    --accent-light:rgba(255,184,77,.15);
+
+    --border:rgba(255,255,255,.08);
+
+    --transition:.35s cubic-bezier(.16,.84,.44,1);
+
+    --navbar-height:85px;
+}
+
+
+/*==================================================
+    NAVBAR
+==================================================*/
+
+.navbar{
+    border-bottom:1px solid rgba(129,85,231,.35);
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:var(--navbar-height);
+
+    display:flex;
+    align-items:center;
+
+    z-index:9999;
+
+    transition:all .45s ease;
+
+}
+
+.navbar.scrolled{
+
+    height:70px;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(21,15,35,.72);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+
+.navbar__inner{
+
+    width:min(1280px,92%);
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+
+/*==================================================
+    LOGO
+==================================================*/
+
+.navbar__logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    transition:.35s;
+
+}
+
+.navbar__logo:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.navbar__logo-mark{
+
+    width:46px;
+    height:46px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:rgba(255,184,77,.08);
+
+    color:rgb(151, 50, 251);
+
+    font-size:22px;
+
+    border:1px solid rgba(255,184,77,.25);
+
+    transition:var(--transition);
+
+}
+
+.navbar__logo:hover .navbar__logo-mark{
+
+    transform:rotate(180deg) scale(1.08);
+
+    background:rgb(151, 50, 251);
+
+    color:#111;
+
+}
+
+.navbar__logo-text{
+
+    display:flex;
+
+    flex-direction:column;
+
+    line-height:1.05;
+
+}
+
+.logo-name{
+
+    font-family:"Fraunces",serif;
+
+    font-style:italic;
+
+    font-size:1.15rem;
+
+    font-weight:600;
+
+    letter-spacing:.3px;
+
+    transition:.35s;
+
+}
+
+.navbar__logo:hover .logo-name{
+
+    color:rgb(151, 50, 251);
+
+}
+
+.logo-username{
+
+    margin-top:4px;
+
+    font-size:.63rem;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    color:var(--muted);
+
+    font-weight:500;
+
+}
+
+.navbar__logo-dot{
+
+    color:rgb(151, 50, 251);
+
+}
+
+
+/*==================================================
+    DESKTOP NAVIGATION
+==================================================*/
+
+.navbar__nav{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.navbar__links{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:7px;
+
+    border-radius:100px;
+
+    background:rgba(255,255,255,.02);
+
+    border:1px solid rgba(255,255,255,.05);
+
+}
+
+.navbar__pill{
+
+    position:absolute;
+
+    top:6px;
+
+    left:6px;
+
+    height:calc(100% - 12px);
+
+    width:0;
+
+    border-radius:100px;
+
+    background:rgb(151, 50, 251);
+
+    mix-blend-mode:difference;
+
+    transition:.35s;
+
+}
+
+.navbar__link{
+
+    position:relative;
+
+    z-index:2;
+
+    padding:11px 20px;
+
+    border-radius:100px;
+
+    font-size:.92rem;
+
+    font-weight:500;
+
+    transition:var(--transition);
+
+}
+
+.navbar__link:hover{
+
+    color:rgb(151, 50, 251);
+
+    transform:translateY(-2px);
+
+}
+
+
+/*==================================================
+    CTA BUTTON
+==================================================*/
+
+.navbar__cta{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:12px 22px;
+
+    border-radius:100px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:var(--transition);
+
+    font-size:.9rem;
+
+    font-weight:500;
+
+}
+
+.navbar__cta svg{
+
+    transition:.35s;
+
+}
+
+.navbar__cta:hover{
+
+    background:var(--accent-light);
+
+    border-color:rgb(151, 50, 251);
+
+}
+
+.navbar__cta:hover svg{
+
+    transform:translate(4px,-4px);
+
+}
+
+
+/*==================================================
+    BURGER
+==================================================*/
+
+.navbar__burger{
+
+    display:none;
+
+    width:42px;
+
+    height:42px;
+
+    position:relative;
+
+}
+
+.navbar__burger-line{
+
+    position:absolute;
+
+    left:8px;
+
+    width:26px;
+
+    height:2px;
+
+    background:white;
+
+    transition:.35s;
+
+}
+
+.navbar__burger-line:nth-child(1){
+
+    top:15px;
+
+}
+
+.navbar__burger-line:nth-child(2){
+
+    top:25px;
+
+}
+
+.navbar__burger.active .navbar__burger-line:nth-child(1){
+
+    transform:rotate(45deg);
+
+    top:20px;
+
+}
+
+.navbar__burger.active .navbar__burger-line:nth-child(2){
+
+    transform:rotate(-45deg);
+
+    top:20px;
+
+}
+
+
+/*==================================================
+    RESPONSIVE
+==================================================*/
+/*=========================================
+MOBILE NAVIGATION
+=========================================*/
+
+@media (max-width:992px){
+
+.navbar__burger{
+    display:block;
+}
+
+.navbar__cta{
+    display:none;
+}
+
+/* DON'T hide it with display:none */
+.navbar__nav{
+
+    position:fixed;
+    top:85px;
+    left:0;
+
+    width:100%;
+    height:calc(100vh - 85px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(21,15,35,.97);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    transform:translateX(100%);
+    opacity:0;
+    visibility:hidden;
+
+    transition:.45s ease;
+
+    z-index:999;
+}
+
+.navbar__nav.show{
+
+    transform:translateX(0);
+    opacity:1;
+    visibility:visible;
+}
+
+.navbar__links{
+
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:20px;
+
+    background:none;
+    border:none;
+    padding:40px 0;
+}
+
+.navbar__pill{
+    display:none;
+}
+
+.navbar__link{
+
+    width:100%;
+    padding:18px 0;
+
+    text-align:center;
+
+    font-size:1.3rem;
+
+    font-family:"Fraunces",serif;
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+    height:72px;
+}
+
+.navbar__nav{
+    top:72px;
+    height:calc(100vh - 72px);
+}
+
+.navbar__inner{
+    width:94%;
+}
+
+.logo-name{
+    font-size:1rem;
+}
+
+.logo-username{
+    display:none;
+}
+
+.navbar__logo-mark{
+    width:40px;
+    height:40px;
+    font-size:18px;
+}
+
+}
+
+@media(max-width:480px){
+
+    .navbar__inner{
+
+        width:94%;
+
+    }
+
+    .logo-name{
+
+        font-size:.9rem;
+
+    }
+
+}
+
+/*==================================================
+    MOBILE NAVIGATION
+==================================================*/
+/* 
+@media (max-width:992px){
+
+.navbar__nav{
+
+    position:fixed;
+
+    top:74px;
+    left:0;
+
+    width:100%;
+    height:calc(100vh - 74px);
+
+    background:rgba(21,15,35,.96);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transform:translateY(-110%);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:
+    transform .55s cubic-bezier(.16,.84,.44,1),
+    opacity .35s;
+
+    z-index:900;
+
+}
+
+.navbar__nav.show{
+
+    transform:translateY(0);
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.navbar__links{
+
+    width:100%;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:18px;
+
+    background:none;
+
+    border:none;
+
+    padding:40px;
+
+}
+
+.navbar__pill{
+
+    display:none;
+
+}
+
+.navbar__link{
+
+    font-size:1.4rem;
+
+    font-family:"Fraunces",serif;
+
+    font-style:italic;
+
+    font-weight:500;
+
+    padding:12px 0;
+
+    transition:.35s;
+
+}
+
+.navbar__link:hover{
+
+    color:rgb(151, 50, 251);
+
+    transform:translateX(10px);
+
+}
+
+} */
+
+
+/*==================================================
+    NAVBAR SCROLL SHADOW
+==================================================*/
+
+.navbar.scrolled{
+
+    box-shadow:
+
+    0 10px 40px rgba(0,0,0,.25);
+
+}
+
+
+/*==================================================
+    LOGO EFFECTS
+==================================================*/
+
+.logo-name{
+
+    position:relative;
+
+}
+
+.logo-name::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    bottom:-3px;
+
+    width:0;
+
+    height:2px;
+
+    background:rgb(151, 50, 251);
+
+    transition:.35s;
+
+}
+
+.navbar__logo:hover .logo-name::after{
+
+    width:100%;
+
+}
+
+
+/*==================================================
+    NAV LINKS
+==================================================*/
+
+.navbar__link{
+
+    overflow:hidden;
+
+}
+
+.navbar__link::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    bottom:0;
+
+    width:0;
+
+    height:2px;
+
+    background:rgb(151, 50, 251);
+
+    transform:translateX(-50%);
+
+    transition:.35s;
+
+}
+
+.navbar__link:hover::before{
+
+    width:60%;
+
+}
+
+.navbar__link.is-active{
+
+    color:rgb(151, 50, 251);
+
+}
+
+
+/*==================================================
+    CTA GLOW
+==================================================*/
+
+.navbar__cta{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.navbar__cta::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.22),
+
+        transparent
+
+    );
+
+    transition:.6s;
+
+}
+
+.navbar__cta:hover::before{
+
+    left:120%;
+
+}
+
+
+/*==================================================
+    BURGER HOVER
+==================================================*/
+
+.navbar__burger:hover{
+
+    transform:scale(1.05);
+
+}
+
+.navbar__burger-line{
+
+    border-radius:20px;
+
+}
+
+
+/*==================================================
+    LOGO MARK GLOW
+==================================================*/
+
+.navbar__logo-mark{
+
+    box-shadow:
+
+    0 0 20px rgba(255,184,77,.12);
+
+}
+
+.navbar__logo:hover .navbar__logo-mark{
+
+    box-shadow:
+
+    0 0 30px rgba(255,184,77,.45);
+
+}
+
+
+/*==================================================
+    SMOOTH PAGE LOAD
+==================================================*/
+
+.navbar{
+
+    will-change:transform;
+
+}
+
+
+/*==================================================
+    RESPONSIVE
+==================================================*/
+
+@media (max-width:768px){
+
+.navbar{
+
+    height:72px;
+
+}
+
+.navbar__nav{
+
+    top:72px;
+
+    height:calc(100vh - 72px);
+
+}
+
+.navbar__link{
+
+    font-size:1.25rem;
+
+}
+
+.logo-name{
+
+    font-size:.95rem;
+
+}
+
+.logo-username{
+
+    font-size:.52rem;
+
+    letter-spacing:2px;
+
+}
+
+.navbar__logo-mark{
+
+    width:38px;
+    height:38px;
+
+    font-size:17px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.navbar__inner{
+    width:95%;
+}
+
+.logo-name{
+    font-size:.92rem;
+}
+
+.navbar__logo-mark{
+    width:36px;
+    height:36px;
+    font-size:16px;
+}
+
+.navbar__link{
+    font-size:1.15rem;
+}
+
+}
+/*==================================================
+    LARGE DESKTOP
+==================================================*/
+
+@media (min-width:1400px){
+
+.navbar__inner{
+
+    max-width:1360px;
+
+}
+
+}
+
+
+/*==================================================
+    ACCESSIBILITY
+==================================================*/
+
+.navbar__link:focus-visible,
+.navbar__cta:focus-visible,
+.navbar__burger:focus-visible{
+
+    outline:2px solid rgb(151, 50, 251);
+
+    outline-offset:4px;
+
+}
+
+
+/*==================================================
+    REDUCED MOTION
+==================================================*/
+
+@media(prefers-reduced-motion:reduce){
+
+*{
+
+transition:none!important;
+
+animation:none!important;
+
+}
+
+}
+
+#navbar{
+     border-bottom:1px solid rgba(129,85,231,.35);
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        180deg,
+        #00ffff,
+        #0066ff
+    );
+    border-radius: 20px;
+    border: 3px solid #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #00ffff
+    );
+}
+
+
+
+
+body.menu-open{
+    overflow:hidden;
+}
