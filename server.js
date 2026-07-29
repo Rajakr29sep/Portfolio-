@@ -79,10 +79,6 @@ app.post("/contact", async (req, res) => {
 
 });
 
-// app.listen(process.env.PORT, "0.0.0.0", () => {
-
-//     console.log(`Server Running on Port ${process.env.PORT}`);
-
-// });
-
-module.exports = app;
+app.listen(process.env.PORT || 3000, "0.0.0.0", () => {
+    console.log(`Server Running on Port ${process.env.PORT || 3000}`);
+});
