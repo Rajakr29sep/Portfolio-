@@ -12,6 +12,13 @@ app.use(express.json());
 // Serve static files (your portfolio)
 app.use(express.static(__dirname));
 
+const path = require("path");
+
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
+
 const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
