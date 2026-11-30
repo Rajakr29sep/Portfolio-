@@ -1,35 +1,25 @@
+
 require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const { Resend } = require("resend");
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const app = express();
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 app.use(cors());
 app.use(express.json());
 
-// Serve static files (your portfolio)
+// Serve static portfolio files
 app.use(express.static(__dirname));
-
-const path = require("path");
-
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
-
-
+// Contact form API
 app.post("/contact", async (req, res) => {
     try {
         const { name, email, subject, message } = req.body;
@@ -51,7 +41,6 @@ app.post("/contact", async (req, res) => {
             })[char]);
 
         const { data, error } = await resend.emails.send({
-            // For testing. Replace after verifying your domain.
             from: "Portfolio <onboarding@resend.dev>",
 
             to: [
@@ -83,7 +72,7 @@ app.post("/contact", async (req, res) => {
             });
         }
 
-        console.log("Email accepted by Resend:", data.id);
+        console.log("Email accepted by Resend:", data?.id);
 
         return res.json({
             success: true,
@@ -100,9 +89,7 @@ app.post("/contact", async (req, res) => {
     }
 });
 
-
-});
-
+// Start server
 app.listen(process.env.PORT || 3000, "0.0.0.0", () => {
     console.log(`Server Running on Port ${process.env.PORT || 3000}`);
 });
