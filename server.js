@@ -2,7 +2,9 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const app = express();
 
@@ -27,55 +29,77 @@ const transporter = nodemailer.createTransport({
     }
 });
 
+
 app.post("/contact", async (req, res) => {
-
     try {
-
         const { name, email, subject, message } = req.body;
 
-        await transporter.sendMail({
+        if (!name || !email || !subject || !message) {
+            return res.status(400).json({
+                success: false,
+                message: "All fields are required"
+            });
+        }
 
-            from: process.env.EMAIL_USER,
+        const escapeHtml = (value) =>
+            String(value).replace(/[&<>"']/g, (char) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
 
-            replyTo: email,
+        const { data, error } = await resend.emails.send({
+            // For testing. Replace after verifying your domain.
+            from: "Portfolio <onboarding@resend.dev>",
 
             to: [
                 process.env.EMAIL_USER,
                 process.env.EMAIL_USER2
-            ],
+            ].filter(Boolean),
+
+            replyTo: email,
 
             subject: `Portfolio Contact: ${subject}`,
 
             html: `
-                <h2>📩 New Portfolio Message</h2>
-
-                <hr>
-
-                <p><b>Name:</b> ${name}</p>
-
-                <p><b>Email:</b> ${email}</p>
-
-                <p><b>Subject:</b> ${subject}</p>
-
+                <h2>New Portfolio Message</h2>
+                <hr />
+                <p><b>Name:</b> ${escapeHtml(name)}</p>
+                <p><b>Email:</b> ${escapeHtml(email)}</p>
+                <p><b>Subject:</b> ${escapeHtml(subject)}</p>
                 <p><b>Message:</b></p>
-
-                <p>${message}</p>
+                <p>${escapeHtml(message)}</p>
             `
         });
 
-        res.json({
-            success: true
+        if (error) {
+            console.error("Resend Error:", error);
+
+            return res.status(500).json({
+                success: false,
+                message: "Email delivery failed"
+            });
+        }
+
+        console.log("Email accepted by Resend:", data.id);
+
+        return res.json({
+            success: true,
+            message: "Message sent successfully"
         });
 
     } catch (err) {
+        console.error("Contact API Error:", err);
 
-        console.log(err);
-
-        res.status(500).json({
-            success: false
+        return res.status(500).json({
+            success: false,
+            message: "Something went wrong"
         });
-
     }
+});
+
 
 });
 
