@@ -45,7 +45,6 @@ app.post("/contact", async (req, res) => {
 
             to: [
                 process.env.EMAIL_USER,
-                process.env.EMAIL_USER2
             ].filter(Boolean),
 
             replyTo: email,
